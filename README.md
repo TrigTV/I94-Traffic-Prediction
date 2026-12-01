@@ -8,7 +8,7 @@ The project combines exploratory analysis, feature engineering, model validation
 
 * Engineered temporal, weather, and timestamp-aligned traffic lag features at 1 hour, 24 hours, and 1 week.
 * Benchmarked Ridge Regression, Poisson GLM, Random Forest, XGBoost, and a stacked ensemble against two lookup-table baselines and three persistence baselines, using MAE, RMSE, and time-series cross validation.
-* Deployable one-hour-ahead model (no weather inputs): **MAE 153 veh/h, RMSE 237, R² 0.986**, about half the error of the hour-by-weekday lookup table (MAE 300) and a quarter of the last-hour persistence rule (MAE 592).
+* Deployable one-hour-ahead model (no weather inputs): **MAE 153 veh/h, RMSE 237, R² 0.986**, a 49% cut in MAE versus the hour-by-weekday lookup table (MAE 300) and a quarter of the last-hour persistence rule (MAE 592).
 * Deployable rolling 24-hour-ahead model (no weather inputs): **MAE 253 veh/h, RMSE 465, R² 0.945**. Each hour is predicted from its own 24-hour and 168-hour lags, so the forecast for every hour is issued exactly 24 hours before it. This is not a next-day forecast issued once at a fixed planning time, which would be a harder task.
 * Observed target-hour weather improved those figures by under 2%, so the models do not depend on a weather forecast.
 * Isolated the traffic lags with a true ablation: the same stacked ensemble, same folds, same horizon and same rows, differing only in whether the lag columns are present. The lags are worth **12.2% of MAE** at the 24-hour horizon (288 to 253).
